@@ -1,0 +1,101 @@
+const searchForm = document.querySelector("#searchForm");
+const searchInput = document.querySelector("#searchInput");
+const searchStatus = document.querySelector("#searchStatus");
+const searchableItems = [...document.querySelectorAll("[data-searchable]")];
+const isAgraPage = document.body.dataset.page === "agra";
+
+function filterPage(query) {
+    const normalizedQuery = query.trim().toLowerCase();
+    let visibleItems = 0;
+    const guideProfiles = document.querySelector("#guide-profiles");
+    const guideToggle = document.querySelector("#guideToggle");
+
+    searchableItems.forEach((item) => {
+        const matches = item.textContent.toLowerCase().includes(normalizedQuery);
+        item.hidden = !matches;
+        if (matches) visibleItems += 1;
+    });
+
+    if (guideProfiles && guideToggle) {
+        const matchingGuide = [...guideProfiles.querySelectorAll("[data-searchable]")]
+            .some((item) => !item.hidden);
+        if (normalizedQuery && matchingGuide) {
+            guideProfiles.hidden = false;
+            guideToggle.setAttribute("aria-expanded", "true");
+        } else if (!normalizedQuery) {
+            guideProfiles.hidden = guideToggle.getAttribute("aria-expanded") !== "true";
+        } else {
+            guideProfiles.hidden = true;
+            guideToggle.setAttribute("aria-expanded", "false");
+        }
+    }
+
+    document.querySelectorAll("[data-search-section]").forEach((section) => {
+        const hasVisibleItems = [...section.querySelectorAll("[data-searchable]")]
+            .some((item) => !item.hidden);
+        section.hidden = normalizedQuery.length > 0 && !hasVisibleItems;
+    });
+
+    if (normalizedQuery) {
+        searchStatus.textContent = visibleItems
+            ? `${visibleItems} result${visibleItems === 1 ? "" : "s"} found.`
+            : "No results found. Try another search.";
+    } else {
+        searchStatus.textContent = "";
+    }
+}
+
+searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    if (!isAgraPage && /\b(?:agra|taj(?:\s+mahal)?)\b/i.test(query)) {
+        window.location.href = "TRIPSANGAM_HTML_2.html";
+        return;
+    }
+
+    filterPage(searchInput.value);
+    const firstVisibleItem = searchableItems.find((item) => !item.hidden);
+    if (firstVisibleItem) {
+        firstVisibleItem.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+});
+
+searchInput.addEventListener("input", () => filterPage(searchInput.value));
+
+const guideToggle = document.querySelector("#guideToggle");
+if (guideToggle) {
+    guideToggle.addEventListener("click", (event) => {
+        const profiles = document.querySelector("#guide-profiles");
+        const isExpanded = event.currentTarget.getAttribute("aria-expanded") === "true";
+        profiles.hidden = isExpanded;
+        event.currentTarget.setAttribute("aria-expanded", String(!isExpanded));
+        event.currentTarget.textContent = isExpanded ? "Find a guide" : "Hide guides";
+    });
+}
+
+const fareToggle = document.querySelector("#fareToggle");
+if (fareToggle) {
+    fareToggle.addEventListener("click", (event) => {
+        const fares = document.querySelector("#fare-details");
+        const isExpanded = event.currentTarget.getAttribute("aria-expanded") === "true";
+        fares.hidden = isExpanded;
+        event.currentTarget.setAttribute("aria-expanded", String(!isExpanded));
+        event.currentTarget.textContent = isExpanded ? "View sample fares" : "Hide sample fares";
+    });
+}
+
+document.querySelectorAll("[data-book-guide]").forEach((button) => {
+    button.addEventListener("click", () => {
+        searchStatus.textContent = `Thanks for your interest. Contact us to request ${button.dataset.bookGuide}.`;
+    });
+});
+
+document.querySelectorAll("[data-explore-place]").forEach((button) => {
+    button.addEventListener("click", () => {
+        searchStatus.textContent = `Explore ${button.dataset.explorePlace} — contact us for itinerary details.`;
+        searchStatus.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+});
+
+const currentYear = document.querySelector("#currentYear");
+if (currentYear) currentYear.textContent = new Date().getFullYear();
