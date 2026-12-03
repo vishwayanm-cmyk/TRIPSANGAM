@@ -1,1 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan a visit to Agra: discover the Taj Mahal, Agra Fort, Fatehpur Sikri, travel tips, and directions.">
+    <title>Agra Travel Guide | TripSangam</title>
+    <link rel="preconnect" href="https://upload.wikimedia.org">
+    <link rel="preconnect" href="https://thumb.wikimedia.org">
+    <link rel="stylesheet" href="TRIPSANGAM_CSS_2.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            clip: auto;
+            white-space: normal;
+            border: 0;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .site-footer {
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px max(5vw, 24px);
+            border-top: 1px solid #e8e3d8;
+            background: #fff;
+        }
+
+        .site-footer p {
+            margin: 0;
+            color: #64736d;
+            font-size: 0.85rem;
+        }
+
+        .agra-facts {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .agra-fact,
+        .agra-info-card {
+            padding: 22px;
+            border: 1px solid rgba(30, 48, 45, 0.08);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 8px 26px rgba(34, 49, 42, 0.05);
+        }
+
+        .agra-fact span {
+            display: block;
+            color: #64736d;
+            font-size: 0.82rem;
+        }
+
+        .agra-fact strong {
+            display: block;
+            margin-top: 5px;
+            color: #16392f;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem;
+        }
+
+        .agra-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .agra-info-card h3 {
+            margin: 0 0 8px;
+            color: #16392f;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.35rem;
+        }
+
+        .agra-info-card p,
+        .agra-info-card li {
+            color: #64736d;
+        }
+
+        .agra-info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .agra-info-card ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        .map-section {
+            background: #f0e9dd;
+        }
+
+        .map-panel {
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 16px 42px rgba(34, 49, 42, 0.1);
+        }
+
+        .map-frame {
+            display: block;
+            width: 100%;
+            height: 420px;
+            border: 0;
+        }
+
+        .map-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .map-actions p {
+            width: 100%;
+            margin: 0;
+            color: #64736d;
+        }
+
+        @media (max-width: 980px) {
+            .site-header {
+                flex-wrap: wrap;
+                gap: 12px 20px;
+            }
+
+            .site-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                padding-top: 6px;
+            }
+
+            .place-grid,
+            .agra-facts {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .site-header {
+                padding: 12px 18px;
+            }
+
+            .site-nav {
+                justify-content: flex-start;
+                gap: 18px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .hero {
+                min-height: 580px;
+            }
+
+            .hero-content {
+                margin-left: 24px;
+            }
+
+            .content-section {
+                padding: 64px 22px;
+            }
+
+            .place-grid,
+            .agra-facts,
+            .agra-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-frame {
+                height: 340px;
+            }
+
+            .site-footer {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+    <script src="JS%20FIRST.JS" defer></script>
+</head>
+<body data-page="agra">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="TripSangam home">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>Trip<span>Sangam</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#places">Destinations</a>
+            <a href="index.html#safar-buddy">Local guides</a>
+            <a href="index.html#transport-fares">Travel fares</a>
+            <a href="#agra-map">Agra map</a>
+        </nav>
+        <form id="searchForm" class="search-form" role="search">
+            <label class="visually-hidden" for="searchInput">Search Agra guide information</label>
+            <input id="searchInput" type="search" placeholder="Search Agra..." autocomplete="off">
+            <button type="submit" aria-label="Search">Search</button>
+        </form>
+    </header>
+
+    <main id="agra">
+        <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
+
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-image" src="https://upload.wikimedia.org/wikipedia/commons/7/74/Taj_Mahal%2C_Agra%2C_India_edit2.jpg" alt="The Taj Mahal in Agra" fetchpriority="high">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow">Uttar Pradesh · India</p>
+                <h1 id="hero-title">Discover <em>Agra</em></h1>
+                <p>Explore Mughal history, celebrated architecture, and the city beside the Yamuna River.</p>
+                <a class="button button-light" href="#agra-highlights">Explore Agra</a>
+            </div>
+            <a class="image-credit hero-credit" href="https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg" target="_blank" rel="noreferrer">Photo: Wikimedia Commons</a>
+        </section>
+
+        <section class="content-section" data-search-section aria-labelledby="agra-overview-title">
+            <div class="section-heading">
+                <p class="eyebrow">A quick introduction</p>
+                <h2 id="agra-overview-title">A city shaped by empires</h2>
+                <p>Agra is a historic city in northern India, best known for the Taj Mahal and its remarkable Mughal-era monuments. Plan time for the old city, local food, and the riverside as well as the headline sights.</p>
+            </div>
+            <div class="agra-facts">
+                <article class="agra-fact" data-searchable><span>State</span><strong>Uttar Pradesh</strong></article>
+                <article class="agra-fact" data-searchable><span>River</span><strong>Yamuna</strong></article>
+                <article class="agra-fact" data-searchable><span>Languages</span><strong>Hindi, Urdu, English</strong></article>
+                <article class="agra-fact" data-searchable><span>Good time to visit</span><strong>October to March</strong></article>
+            </div>
+        </section>
+
+        <section id="agra-highlights" class="content-section" data-search-section aria-labelledby="highlights-title">
+            <div class="section-heading">
+                <p class="eyebrow">Must-see places</p>
+                <h2 id="highlights-title">Agra highlights</h2>
+                <p>These landmarks tell the story of the region's architecture and history. Check current opening arrangements before setting out.</p>
+            </div>
+            <div class="place-grid">
+                <article class="place-card" data-searchable>
+                    <a class="place-image-link" href="https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg" target="_blank" rel="noreferrer" aria-label="View Taj Mahal image source">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Taj_Mahal%2C_Agra%2C_India_edit2.jpg/960px-Taj_Mahal%2C_Agra%2C_India_edit2.jpg" alt="Taj Mahal, Agra" loading="lazy">
+                    </a>
+                    <div class="place-card-content">
+                        <p class="place-location">UNESCO World Heritage Site</p>
+                        <h3>Taj Mahal</h3>
+                        <p>Ivory-white marble mausoleum commissioned by Shah Jahan. Regular visiting hours are generally sunrise to sunset; it is generally closed to regular visitors on Fridays. Confirm current rules before your visit.</p>
+                    </div>
+                </article>
+                <article class="place-card" data-searchable>
+                    <a class="place-image-link" href="https://commons.wikimedia.org/wiki/File:Agra_03-2016_14_Agra_Fort.jpg" target="_blank" rel="noreferrer" aria-label="View Agra Fort image source">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Agra_03-2016_14_Agra_Fort.jpg/960px-Agra_03-2016_14_Agra_Fort.jpg" alt="Agra Fort" loading="lazy">
+                    </a>
+                    <div class="place-card-content">
+                        <p class="place-location">UNESCO World Heritage Site</p>
+                        <h3>Agra Fort</h3>
+                        <p>A red sandstone fortress and former Mughal imperial residence, with halls, courtyards, and views toward the Taj Mahal.</p>
+                    </div>
+                </article>
+                <article class="place-card" data-searchable>
+                    <a class="place-image-link" href="https://commons.wikimedia.org/wiki/File:Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg" target="_blank" rel="noreferrer" aria-label="View Fatehpur Sikri image source">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg/960px-Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg" alt="Buland Darwaza at Fatehpur Sikri" loading="lazy">
+                    </a>
+                    <div class="place-card-content">
+                        <p class="place-location">Day trip from Agra</p>
+                        <h3>Fatehpur Sikri</h3>
+                        <p>A historic Mughal city west of Agra, known for its red sandstone buildings and the monumental Buland Darwaza gateway.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" data-search-section aria-labelledby="plan-title" style="background:#f0e9dd">
+            <div class="section-heading">
+                <p class="eyebrow">Before you go</p>
+                <h2 id="plan-title">Plan your Agra visit</h2>
+            </div>
+            <div class="agra-info-grid">
+                <article class="agra-info-card" data-searchable>
+                    <h3>When to visit</h3>
+                    <p>October through March is generally more comfortable for sightseeing. Summer afternoons can be very hot, while monsoon weather may bring rain. Sunrise visits to the Taj Mahal are popular; check the current opening schedule and ticket guidance.</p>
+                </article>
+                <article class="agra-info-card" data-searchable>
+                    <h3>Getting to Agra</h3>
+                    <p>Agra is connected to major North Indian cities by rail and road. Agra Cantt is a major railway station. Check current train, bus, and road conditions, and allow extra time for traffic between the station and monuments.</p>
+                </article>
+                <article class="agra-info-card" data-searchable>
+                    <h3>Getting around</h3>
+                    <p>Auto-rickshaws, e-rickshaws, taxis, and local transport serve the city. Agree on a fare before starting when a meter is not used, or use a trusted booking service where available.</p>
+                </article>
+                <article class="agra-info-card" data-searchable>
+                    <h3>Food and local tips</h3>
+                    <p>Try Agra petha and regional Mughlai dishes. Carry water, wear comfortable shoes, and check monument rules for bags, photography, and entry. Use authorized ticket counters and guides.</p>
+                </article>
+                <article class="agra-info-card" data-searchable>
+                    <h3>How long to stay</h3>
+                    <p>A full day can cover the Taj Mahal and Agra Fort at a brisk pace. Add another day if you want a slower visit, explore local markets, or take a trip to Fatehpur Sikri.</p>
+                </article>
+                <article class="agra-info-card" data-searchable>
+                    <h3>Respectful travel</h3>
+                    <p>Agra's monuments and places of worship are active heritage sites. Follow posted instructions, dress respectfully where appropriate, and ask before photographing people.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="agra-map" class="map-section content-section" aria-labelledby="map-title">
+            <div class="section-heading">
+                <p class="eyebrow">Find your way</p>
+                <h2 id="map-title">Agra on Google Maps</h2>
+                <p>Open the Taj Mahal location in Google Maps or get directions there.</p>
+            </div>
+            <div class="map-panel">
+                <iframe
+                    class="map-frame"
+                    title="Google Map showing the Taj Mahal in Agra"
+                    src="https://www.google.com/maps?output=embed&amp;q=Taj%20Mahal%2C%20Agra%2C%20India"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+                <div class="map-actions">
+                    <p>Map destination: Taj Mahal, Agra, Uttar Pradesh, India</p>
+                    <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Taj%20Mahal%2C%20Agra%2C%20Uttar%20Pradesh%2C%20India" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a>
+                    <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Taj%20Mahal%2C%20Agra%2C%20Uttar%20Pradesh%2C%20India" target="_blank" rel="noopener noreferrer">Get directions</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section content-section" aria-labelledby="return-title">
+            <p class="eyebrow">Keep exploring</p>
+            <h2 id="return-title">Discover more of India</h2>
+            <p>Head back to TripSangam to explore more destinations and local guides.</p>
+            <a class="button button-dark" href="index.html#places">Back to destinations</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>Trip<span>Sangam</span></span>
+        </a>
+        <p>© <span id="currentYear"></span> TripSangam. Explore India, your way.</p>
+        <a href="#agra">Back to top ↑</a>
+    </footer>
+</body>
+</html>
 
